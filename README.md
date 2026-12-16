@@ -15,8 +15,8 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Point.P Product API](#pointp-product-api) | `/v2/pointp/product` | 2 | Point.P Product API |
-| [Point.P Search API](#pointp-search-api) | `/v2/pointp/search` | 2 | Point.P Search API |
+| [Point.P Product API](#pointp-product-api) | `/v2/pointp/product` | 200 | Point.P Product API |
+| [Point.P Search API](#pointp-search-api) | `/v2/pointp/search` | 200 | Point.P Search API |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Point.P Product API: scrape live `/p/` product pages from a full URL. Get title, images, EAN, pricing, specifications, and breadcrumbs as JSON via browser rendering.
 
-`GET | POST https://api.piloterr.com/v2/pointp/product` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/pointp/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -193,7 +193,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Point.P Search API: search by keyword or URL and get building-material listings with prices, brands, ratings, units, and pagination as JSON via browser rendering.
 
-`GET | POST https://api.piloterr.com/v2/pointp/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/pointp/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -385,7 +385,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/pointp/product` **2**, `/v2/pointp/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/pointp/product` **200**, `/v2/pointp/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Point.P API return?
 
