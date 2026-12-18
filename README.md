@@ -8,15 +8,15 @@
 
 The **Piloterr Point.P Scraper API** lets you extract public data from Point.P as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Point.P Product API** — Point.P Product API: scrape live `/p/` product pages from a full URL.
-- **Point.P Search API** — Point.P Search API: search by keyword or URL and get building-material listings with prices, brands, ratings, units, and pagination as JSON via browser rendering.
+- **Point.P Product API** — Point.P product API: get a product page from its full URL, with title, brand, description, EAN, images, pricing, specifications and breadcrumbs.
+- **Point.P Search API** — Point.P search API: search building materials by keyword or search URL, with product titles, prices, brands, ratings, units and pagination.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Point.P Product API](#pointp-product-api) | `/v2/pointp/product` | 200 | Point.P Product API |
-| [Point.P Search API](#pointp-search-api) | `/v2/pointp/search` | 200 | Point.P Search API |
+| [Point.P Product API](#pointp-product-api) | `/v2/pointp/product` | 200 | Point.P product API |
+| [Point.P Search API](#pointp-search-api) | `/v2/pointp/search` | 200 | Point.P search API |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Point.P Product API
 
-Point.P Product API: scrape live `/p/` product pages from a full URL. Get title, images, EAN, pricing, specifications, and breadcrumbs as JSON via browser rendering.
+Point.P product API: get a product page from its full URL, with title, brand, description, EAN, images, pricing, specifications and breadcrumbs.
 
 `GET | POST https://api.piloterr.com/v2/pointp/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -191,7 +191,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Point.P Search API
 
-Point.P Search API: search by keyword or URL and get building-material listings with prices, brands, ratings, units, and pagination as JSON via browser rendering.
+Point.P search API: search building materials by keyword or search URL, with product titles, prices, brands, ratings, units and pagination.
 
 `GET | POST https://api.piloterr.com/v2/pointp/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
