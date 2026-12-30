@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Point.P Scraper API by Piloterr – scrape Point.P data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=pointp-scraper"><img src="images/banner.png" alt="Point.P Scraper API by Piloterr – scrape Point.P data as JSON" width="100%"></a>
 </p>
 
 # Point.P Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=pointp-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Point.P Scraper API** lets you extract public data from Point.P as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Point.P Product API** — Point.P product API: get a product page from its full URL, with title, brand, description, EAN, images, pricing, specifications and breadcrumbs.
-- **Point.P Search API** — Point.P search API: search building materials by keyword or search URL, with product titles, prices, brands, ratings, units and pagination.
+- **Point.P Product API** — Read one Point.P product page as JSON: name, brand, references, EAN, price with tax, sales unit, images, specifications and breadcrumbs.
+- **Point.P Search API** — Search Point.P building materials by keyword or search URL: title, price, brand, rating, sales unit and pagination.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Point.P Product API](#pointp-product-api) | `/v2/pointp/product` | 200 | Point.P product API |
-| [Point.P Search API](#pointp-search-api) | `/v2/pointp/search` | 200 | Point.P search API |
+| [Point.P Product API](#pointp-product-api) | `/v2/pointp/product` | 200 | Read one Point.P product page as JSON |
+| [Point.P Search API](#pointp-search-api) | `/v2/pointp/search` | 200 | Search Point.P building materials by keyword or search URL |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=pointp-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Point.P Product API
 
-Point.P product API: get a product page from its full URL, with title, brand, description, EAN, images, pricing, specifications and breadcrumbs.
+Read one Point.P product page as JSON: name, brand, references, EAN, price with tax, sales unit, images, specifications and breadcrumbs.
 
 `GET | POST https://api.piloterr.com/v2/pointp/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,8 +55,8 @@ Point.P product API: get a product page from its full URL, with title, brand, de
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full Point.P product page URL (`/p/...-A{id}`). |
-| `return_page_source` | boolean | — | When `true`, return the raw HTML page source as `{"result": "..."}` instead of parsed JSON. Defaults to `false`. |
+| `query` | string | ✅ | URL of a product page on pointp.fr: the path contains `/p/` and ends with `-A` followed by digits. |
+| `return_page_source` | boolean | — | When `true`, returns the HTML of the page as `{"result": "..."}` instead of the parsed fields. Default: `false`. |
 
 ### Python example
 
@@ -141,11 +141,11 @@ Example response from the API reference, abridged — real values depend on the 
   "brand": "KNAUF INSULATION",
   "media": [
     "https://www.pointp.fr/asset/40/21/AST18564021-L.jpg",
-    "https://www.pointp.fr/asset/40/21/AST18564021-M.jpg"
+    "https://www.pointp.fr/asset/40/21/AST18564021-S.jpg"
   ],
   "pricing": {
     "unit": "Sac-sachet",
-    "price": 59.9,
+    "price": 49.3,
     "price_currency": "EUR"
   },
   "reference": "1463175",
@@ -161,8 +161,8 @@ Example response from the API reference, abridged — real values depend on the 
       "value": "Laine de verre"
     },
     {
-      "name": "Type de produit",
-      "value": "Laine de verre"
+      "name": "Gamme",
+      "value": "THERMO LOFT"
     }
   ]
 }
@@ -172,26 +172,26 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `ean` | string |  |
-| `link` | string |  |
-| `name` | string |  |
-| `brand` | string |  |
-| `media` | string[] |  |
-| `pricing` | object |  |
+| `ean` | string | EAN barcode. |
+| `link` | string | Product page URL. |
+| `name` | string | Product name. |
+| `brand` | string | Brand. |
+| `media` | string[] | Image links found on the page. |
+| `pricing` | object | Price with tax (price), currency (price_currency) and sales unit (unit). |
 | `pricing.unit` | string |  |
 | `pricing.price` | number |  |
 | `pricing.price_currency` | string |  |
-| `reference` | string |  |
-| `product_id` | string |  |
-| `breadcrumbs` | string[] |  |
-| `description` | string |  |
-| `specifications[]` | object[] |  |
+| `reference` | string | Point.P reference shown on the page. |
+| `product_id` | string | Identifier at the end of the URL, such as A3334230. |
+| `breadcrumbs` | string[] | Category path. |
+| `description` | string | Product description. |
+| `specifications[]` | object[] | Technical data, each with name and value. |
 | `specifications[].name` | string |  |
 | `specifications[].value` | string |  |
 
 ## Point.P Search API
 
-Point.P search API: search building materials by keyword or search URL, with product titles, prices, brands, ratings, units and pagination.
+Search Point.P building materials by keyword or search URL: title, price, brand, rating, sales unit and pagination.
 
 `GET | POST https://api.piloterr.com/v2/pointp/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -199,9 +199,9 @@ Point.P search API: search building materials by keyword or search URL, with pro
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Search keyword or full Point.P search results URL. |
-| `page` | number | — | 1-based page number for pagination. Overrides the page inferred from the URL. Defaults to `1` when omitted. |
-| `return_page_source` | boolean | — | When `true`, return the raw HTML page source as `{"result": "..."}` instead of structured JSON. Defaults to `false`. |
+| `query` | string | ✅ | Keyword or a Point.P search URL with the q parameter. |
+| `page` | number | — | Page number, starting at 1. Overrides the page of a search URL. |
+| `return_page_source` | boolean | — | Return the HTML of the page in result instead of the parsed JSON. |
 
 ### Python example
 
@@ -324,7 +324,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Products of the page: product_id, reference, title, listing_url, image_url, brand, price, currency, rating, review_count and unit. |
 | `results[].unit` | string |  |
 | `results[].brand` | string |  |
 | `results[].price` | number |  |
@@ -336,7 +336,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].product_id` | string |  |
 | `results[].listing_url` | string |  |
 | `results[].review_count` | integer |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and the next page URL. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -370,7 +370,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Point.P plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Point.P plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=pointp-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -386,7 +386,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/pointp/product` **200**, `/v2/pointp/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/pointp/product` **200**, `/v2/pointp/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=pointp-scraper) for plans.
 
 ### What data does the Point.P API return?
 
@@ -433,20 +433,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=pointp-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=pointp-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=pointp-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=pointp-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Point.P is a trademark of its respective owner. This repository is not affiliated with or endorsed by Point.P. Examples are released under the MIT license.</sub>
